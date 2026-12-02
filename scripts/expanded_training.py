@@ -5,6 +5,7 @@ still starts in 2006 and every feature uses results through T-21 inclusive.
 No season is relabeled and the 2024--2025 final holdout remains inaccessible.
 """
 
+from scripts.evaluation_scope import last_feature_season
 from datetime import date, timedelta
 from math import isclose, log
 
@@ -72,13 +73,13 @@ def build_expanded_targets(original, inventory):
     are independently recomputed before accepting expansion. Output has a fresh
     RangeIndex, and its final ``len(original)`` rows equal the original values.
     """
-    if original.empty or not pd.to_numeric(original.season).between(2016, 2023).all():
+    if original.empty or not pd.to_numeric(original.season).between(2016, last_feature_season()).all():
         raise ValueError("Original development rows must be nonempty 2016..2023; final holdout is locked")
     if original.match_id.duplicated().any():
         raise ValueError("Original match IDs must be unique")
     state = HistoricalState(inventory)
     eligible = inventory.loc[inventory.source.eq("tour") &
-                             pd.to_numeric(inventory.season).between(2009, 2023)]
+                             pd.to_numeric(inventory.season).between(2009, last_feature_season())]
     inventory_by_id = {str(r["match_id"]).removeprefix("tour:"): r for r in eligible.to_dict("records")}
     for target in original.to_dict("records"):
         identifier = str(target["match_id"])
@@ -120,7 +121,7 @@ def _match_format(targets, cache_dir, raw_rows):
     rows = _annual_rows(cache_dir, development_entries()) if raw_rows is None else raw_rows
     formats = {}
     for season, raw in rows:
-        if not 2009 <= int(season) <= 2023:
+        if not 2009 <= int(season) <= last_feature_season():
             continue
         key = f"{raw['tourney_id']}:{int(raw['match_num'])}"
         if key not in required:
@@ -141,7 +142,7 @@ def _match_format(targets, cache_dir, raw_rows):
 
 def build_expanded_features(targets, inventory, *, cache_dir=DEFAULT_CACHE, raw_rows=None):
     """Build 198 unchanged Round 2 features followed by four match-format columns."""
-    if not pd.to_numeric(targets.season).between(FIRST_TARGET_SEASON, 2023).all():
+    if not pd.to_numeric(targets.season).between(FIRST_TARGET_SEASON, last_feature_season()).all():
         raise ValueError("Expanded targets must be 2009..2023; final holdout is locked")
     if raw_rows is not None:
         raw_rows = list(raw_rows)  # Two feature builders consume the same fixture.

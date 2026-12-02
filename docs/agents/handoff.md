@@ -1,5 +1,7 @@
 # Team handoff
 
+**Frozen final evaluation (2026-12-01).** User explicitly authorized scoring the adopted R5 blend and original opening-history correction on 2024 and 2025. No refits or tuning; same original weights, C=.03, alpha=1, T−21, .5 threshold, target population and frozen R4 missing-price fallback. R5 scores 3,373/5,088 = 66.29%; opening+history 3,440/5,088 = 67.61%; opening odds+same fallback 3,453/5,088 = 67.87%. The correction is −18 correct in 2024 and +5 in 2025, −13 pooled; probability scores also favor the baseline. Preserve the negative result and do not retune on these years. All 326 development features replay exactly; selected 2023 probabilities replay before scoring. 714 missing-price targets retained. Default development guards remain closed; a scoped final-evaluation context enables the authorized years. This is a new evaluation of these versions, not a project-wide never-viewed holdout (older versions were evaluated earlier). [Report, source hashes and protocol](../../results/final_evaluation/README.md). Branch: `codex/final-model-evaluation`.
+
 **Independent-review numerical replay (2026-11-30).** User supplied Claude's
 review of the earlier `56c0d62` snapshot. Replayed saved development probabilities:
 38/39 stated numerical acceptance checks agree; the 2013 rank percentage should

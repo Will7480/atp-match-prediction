@@ -11,6 +11,7 @@ updates, T-21 queries, independent same-surface banks, derived contrasts/trends.
 This does not reproduce the paper's original cohort or sequential forecasts.
 """
 
+from scripts.evaluation_scope import last_feature_season
 import re
 from bisect import bisect_right
 from collections import defaultdict
@@ -97,7 +98,7 @@ class SnapshotHistory:
 
 def _source_records(inventory, cache_dir, raw_rows):
     eligible = inventory.loc[inventory.source.eq("tour") &
-                             pd.to_numeric(inventory.season).between(2006, 2023)]
+                             pd.to_numeric(inventory.season).between(2006, last_feature_season())]
     expected = {}
     for row in eligible.to_dict("records"):
         key = str(row["match_id"])
@@ -108,7 +109,7 @@ def _source_records(inventory, cache_dir, raw_rows):
     raw_rows = _annual_rows(cache_dir, entries) if raw_rows is None else raw_rows
     records, seen = [], set()
     for season, raw in raw_rows:
-        if not 2006 <= int(season) <= 2023:
+        if not 2006 <= int(season) <= last_feature_season():
             continue
         key = f"tour:{raw['tourney_id']}:{int(raw['match_num'])}"
         if key not in expected:
@@ -191,7 +192,7 @@ class WeightedRatingState:
 
 def build_paper_margin_features(targets, inventory, *, cache_dir=DEFAULT_CACHE, raw_rows=None):
     """Return22 numeric columns, same index; *_diff odd and all others even."""
-    if not pd.to_numeric(targets.season).between(2009, 2023).all():
+    if not pd.to_numeric(targets.season).between(2009, last_feature_season()).all():
         raise ValueError("Paper development targets must be2009..2023; final holdout is locked")
     records, entries = _source_records(inventory, cache_dir, raw_rows)
     state = WeightedRatingState(records)

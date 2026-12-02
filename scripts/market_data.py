@@ -7,6 +7,7 @@ regime: the provider describes these prices as opening and last pre-match,
 but publishes no per-quote timestamps.
 """
 from __future__ import annotations
+from scripts.evaluation_scope import last_feature_season, permitted_market_years
 
 from collections import Counter, defaultdict
 import hashlib
@@ -70,7 +71,7 @@ def de_vig(odds_a,odds_b):
 
 def load_market_rows(cache_dir=DEFAULT_CACHE,seasons=ALLOWED_YEARS):
     seasons=tuple(sorted(set(map(int,seasons))))
-    if not set(seasons).issubset(ALLOWED_YEARS):
+    if not set(seasons).issubset(permitted_market_years()):
         raise ValueError('Market final holdout is locked; only2021--2023 downloads allowed')
     manifest=json.loads(MANIFEST.read_text())
     entries={int(e['season']):e for e in manifest['files']}
@@ -102,7 +103,7 @@ def load_market_rows(cache_dir=DEFAULT_CACHE,seasons=ALLOWED_YEARS):
 def _prepare_source(source):
     # Filter the permitted annual source before accessing names or odds.
     if 'source_season' not in source:raise ValueError('Market source_season is required')
-    source=source.loc[pd.to_numeric(source.source_season).isin(ALLOWED_YEARS)].copy()
+    source=source.loc[pd.to_numeric(source.source_season).isin(permitted_market_years())].copy()
     source=source.loc[source.genre.eq('atp')&source.categorie.isin(CATEGORIES)].copy()
     source['tour']=pd.to_numeric(source.tour,errors='coerce')
     source=source.loc[source.tour.ge(4)].copy()
@@ -112,7 +113,7 @@ def _prepare_source(source):
     declared=pd.to_numeric(source.source_season)
     valid_year=(calendar_year.eq(declared)|
                 (calendar_year.eq(declared-1)&source.utc.dt.month.eq(12)&source.utc.dt.day.ge(25)))
-    source=source.loc[valid_year&calendar_year.le(2023)].copy()
+    source=source.loc[valid_year&calendar_year.le(last_feature_season())].copy()
     source['mapped_surface']=source.surface.map(SURFACES)
     source=source.loc[source.utc.notna()&source.mapped_surface.notna()]
     names=defaultdict(set)
@@ -131,16 +132,16 @@ def build_market_features(targets,*,cache_dir=DEFAULT_CACHE,market_rows=None):
     Names/players/date/surface/event IDs/round only determine linkage. Never
     access a_won or market result columns. No benchmark score is computed.
     """
-    if targets.empty or not pd.to_numeric(targets.season).between(2009,2023).all():
+    if targets.empty or not pd.to_numeric(targets.season).between(2009, last_feature_season()).all():
         raise ValueError('Development targets must be2009--2023; final holdout locked')
     dates=pd.to_datetime(targets.tourney_date,errors='coerce')
     seasons=pd.to_numeric(targets.season)
     valid_year=(dates.dt.year.eq(seasons)|
                 (dates.dt.year.eq(seasons-1)&dates.dt.month.eq(12)&dates.dt.day.ge(25)))
-    if dates.isna().any() or dates.dt.year.gt(2023).any() or not valid_year.all():
+    if dates.isna().any() or dates.dt.year.gt(last_feature_season()).any() or not valid_year.all():
         raise ValueError('Target date/season mismatch or final holdout date')
     if targets.match_id.duplicated().any():raise ValueError('Duplicate target match IDs')
-    needed=sorted(set(int(y) for y in targets.season if int(y) in ALLOWED_YEARS))
+    needed=sorted(set(int(y) for y in targets.season if int(y) in permitted_market_years()))
     source=load_market_rows(cache_dir,needed) if market_rows is None else market_rows
     source,names=_prepare_source(source)
     target_records=targets.to_dict('records')
@@ -161,7 +162,7 @@ def build_market_features(targets,*,cache_dir=DEFAULT_CACHE,market_rows=None):
     resolved={}
     source_to_target=defaultdict(set);target_to_source=defaultdict(set)
     for row in target_records:
-        if int(row['season']) not in ALLOWED_YEARS:continue
+        if int(row['season']) not in permitted_market_years():continue
         for side in ('a','b'):
             identifier=str(row[f'player_{side}_id']);name=row[f'player_{side}_name']
             result=raw_identity(identifier,name)
@@ -187,7 +188,7 @@ def build_market_features(targets,*,cache_dir=DEFAULT_CACHE,market_rows=None):
     candidate_lists=[];identities=[];reasons=[]
     anchor_ids=defaultdict(lambda:defaultdict(set))
     for row in target_records:
-        if int(row['season']) not in ALLOWED_YEARS:
+        if int(row['season']) not in permitted_market_years():
             candidate_lists.append([]);identities.append((None,None,'outside_source_years'));reasons.append('outside_source_years');continue
         a,arule=identity(row['player_a_id'],row['player_a_name'])
         b,brule=identity(row['player_b_id'],row['player_b_name'])

@@ -1,0 +1,15 @@
+{
+  "development_features_max_error": 0.0,
+  "development_r5_replayed": true,
+  "development_market_replayed": true,
+  "development_opening_replayed": true,
+  "exact_missing_fallback": true,
+  "frozen_model_hashes_unchanged": {
+    "r5": true,
+    "market": true,
+    "inventory": true
+  },
+  "new_fits": 0,
+  "feature_count": 326,
+  "market_predictors": 190
+}

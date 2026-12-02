@@ -7,6 +7,7 @@ uniform positive pseudolinks for reducibility, neutral unseen-player priors,
 and a separate same-surface graph. This is not a replication of paper scores.
 """
 from __future__ import annotations
+from scripts.evaluation_scope import last_feature_season
 
 from dataclasses import dataclass
 from math import log1p
@@ -116,7 +117,7 @@ class TemporalGraph:
     """Store eligible historical edges; query each target cutoff only once."""
 
     def __init__(self, inventory):
-        mask = inventory.source.eq("tour") & pd.to_numeric(inventory.season).between(2006, 2023)
+        mask = inventory.source.eq("tour") & pd.to_numeric(inventory.season).between(2006, last_feature_season())
         records, seen = [], set()
         for row in inventory.loc[mask].to_dict("records"):
             identifier = str(row["match_id"])
@@ -162,7 +163,7 @@ def build_paper_graph_features(targets, inventory):
     Uses expanded 2009--2023 development targets. All *_diff columns reverse
     sign under A/B exchange and all other columns remain unchanged.
     """
-    if targets.empty or not pd.to_numeric(targets.season).between(2009, 2023).all():
+    if targets.empty or not pd.to_numeric(targets.season).between(2009, last_feature_season()).all():
         raise ValueError("Graph development targets must be nonempty 2009--2023; final holdout is locked")
     if not targets.surface.isin(["Hard", "Clay", "Grass"]).all():
         raise ValueError("Unknown target graph surface")

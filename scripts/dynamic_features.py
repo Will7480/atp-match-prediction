@@ -11,6 +11,7 @@ queries results through T-21 inclusive and propagates their uncertainty to T.
 All *_diff columns are odd under player exchange; every other column is even.
 """
 from __future__ import annotations
+from scripts.evaluation_scope import last_feature_season
 
 from bisect import bisect_right
 from collections import defaultdict
@@ -100,7 +101,7 @@ class DynamicRatings:
     """Build immutable overall and independent same-surface Glicko histories."""
 
     def __init__(self, inventory):
-        mask = inventory["source"].eq("tour") & pd.to_numeric(inventory["season"]).between(2006, 2023)
+        mask = inventory["source"].eq("tour") & pd.to_numeric(inventory["season"]).between(2006, last_feature_season())
         # Held-out labels and non-Tour results are discarded before conversion.
         records, seen = [], set()
         for row in inventory.loc[mask].to_dict("records"):
@@ -184,7 +185,7 @@ def build_dynamic_features(targets, inventory, *, first_target_season=2016):
     """Return 17 numeric features in target index/order without using labels."""
     if first_target_season not in range(2009, 2017):
         raise ValueError("first_target_season must be an integer from 2009 through 2016")
-    if not pd.to_numeric(targets["season"]).between(first_target_season, 2023).all():
+    if not pd.to_numeric(targets["season"]).between(first_target_season, last_feature_season()).all():
         raise ValueError(f"Development targets must be {first_target_season}--2023; final holdout is locked")
     state = DynamicRatings(inventory)
     result = pd.DataFrame([state.features(row) for row in targets.to_dict("records")], index=targets.index)

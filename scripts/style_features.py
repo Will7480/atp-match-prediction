@@ -6,6 +6,7 @@ the last unambiguous historical snapshot, never the target match's raw row.
 All *_diff outputs are odd under player exchange; other outputs are even.
 """
 from __future__ import annotations
+from scripts.evaluation_scope import last_feature_season
 
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
@@ -123,7 +124,7 @@ class AttributeHistory:
 
 def build_style_features(targets, inventory, *, cache_dir=DEFAULT_CACHE, raw_rows=None):
     """Return thirty finite numeric features, preserving target index/order."""
-    if targets.empty or not pd.to_numeric(targets.season, errors="coerce").isin(range(2009, 2024)).all():
+    if targets.empty or not pd.to_numeric(targets.season, errors="coerce").isin(range(2009, last_feature_season() + 1)).all():
         raise ValueError("Style targets must be nonempty 2009--2023; final holdout is locked")
     queries = []
     for row in targets.to_dict("records"):
@@ -134,7 +135,7 @@ def build_style_features(targets, inventory, *, cache_dir=DEFAULT_CACHE, raw_row
             raise ValueError("Style target players must differ")
         queries.append((day, a, b))
     latest = max(day for day, _, _ in queries)-timedelta(days=LAG_DAYS)
-    mask = inventory.source.eq("tour") & pd.to_numeric(inventory.season, errors="coerce").isin(range(2006, 2024))
+    mask = inventory.source.eq("tour") & pd.to_numeric(inventory.season, errors="coerce").isin(range(2006, last_feature_season() + 1))
     expected = {}
     for row in inventory.loc[mask].to_dict("records"):
         day = _date(row["tourney_date"])
@@ -149,7 +150,7 @@ def build_style_features(targets, inventory, *, cache_dir=DEFAULT_CACHE, raw_row
     source = _annual_rows(cache_dir, entries) if raw_rows is None else raw_rows
     matched, valid = {}, 0
     for season, raw in source:
-        if not 2006 <= int(season) <= 2023:
+        if not 2006 <= int(season) <= last_feature_season():
             continue  # Held-out fixture fields cannot even be inspected.
         key = f"tour:{raw['tourney_id']}:{int(raw['match_num'])}"
         if key not in expected:

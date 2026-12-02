@@ -1,0 +1,38 @@
+[
+  {
+    "source": "challenger",
+    "season": 2024,
+    "url": "https://stats.tennismylife.org/data/2024_challenger.csv",
+    "sha256": "574c1a80c00c9fe1d6acd3cc86fc80ff503d1cdd7cc98cd8d5b8a7c46efc161c"
+  },
+  {
+    "source": "challenger",
+    "season": 2025,
+    "url": "https://stats.tennismylife.org/data/2025_challenger.csv",
+    "sha256": "f5a0fba77cd82e9f039c9f646c0b53629e94bc9f80f0a50bb1ea095f21669b66"
+  },
+  {
+    "source": "qualifying",
+    "season": 2024,
+    "url": "https://stats.tennismylife.org/data/atp_quali/2024_atp_quali.csv",
+    "sha256": "ffb9ad0b9b4b6886057118726a37f49628dac1363a69723b601924ed399dd24a"
+  },
+  {
+    "source": "qualifying",
+    "season": 2025,
+    "url": "https://stats.tennismylife.org/data/atp_quali/2025_atp_quali.csv",
+    "sha256": "bcba9fecdba4897dc06fda668e59550ff02ffe43095172253263189c90bee0b8"
+  },
+  {
+    "source": "tour",
+    "season": 2024,
+    "url": "https://stats.tennismylife.org/data/2024.csv",
+    "sha256": "091fd4e8ea984dcd8b801ca69bb999110450df7f91b226eef8fdda317a02a51d"
+  },
+  {
+    "source": "tour",
+    "season": 2025,
+    "url": "https://stats.tennismylife.org/data/2025.csv",
+    "sha256": "5ccf52d912085d6a5ba3effdc5f2f216f170aabfd8850086b5f92c7ccedfd53e"
+  }
+]

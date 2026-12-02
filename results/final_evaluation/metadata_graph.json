@@ -1,0 +1,21 @@
+{
+  "feature_version": "arcagni-bonacich-1.0",
+  "source_doi": "10.1007/s10479-022-04594-7",
+  "alpha_days": 365.0,
+  "pseudolink_fraction": 0.01,
+  "log_prior_fraction": 0.05,
+  "history_lag_days": 21,
+  "odd_columns": [
+    "paper_graph_bscore_diff",
+    "paper_graph_log_bscore_diff",
+    "paper_graph_win_strength_log_diff",
+    "paper_graph_loss_strength_log_diff",
+    "paper_graph_observed_diff",
+    "paper_surface_graph_bscore_diff",
+    "paper_surface_graph_log_bscore_diff",
+    "paper_surface_graph_win_strength_log_diff",
+    "paper_surface_graph_loss_strength_log_diff",
+    "paper_surface_graph_observed_diff"
+  ],
+  "reproduction_status": "Exact weighting/eigenvector core; regularized temporal/surface adaptation"
+}

@@ -1,0 +1,46 @@
+{
+  "created_utc": "2026-12-02T02:12:56.413503+00:00",
+  "authorization": "User explicitly requests both models on 2024 and 2025, 2026-12-01",
+  "target_seasons": [
+    2024,
+    2025
+  ],
+  "models": {
+    "r5": {
+      "components": [
+        "r5_rff512_g2_squared_hinge_C0.03",
+        "r5_rff512_g2_logistic_C0.03",
+        "both_spline_C0.01_half5.0"
+      ],
+      "weights": [
+        0.5,
+        0.2,
+        0.3
+      ]
+    },
+    "market": {
+      "name": "history_linear_C0.03_alpha1",
+      "C": 0.03,
+      "alpha": 1.0,
+      "fallback": "frozen R4 add_age_spline_C0.01"
+    }
+  },
+  "threshold": 0.5,
+  "ties": "A",
+  "history_lag_days": 21,
+  "fit_end_season": 2022,
+  "new_fits": 0,
+  "selection_after_test": false,
+  "report": [
+    "each year and pooled accuracy/log loss/Brier/AUC",
+    "same-cohort opening-odds baseline with identical missing-price fallback",
+    "odds coverage and covered-only metrics"
+  ],
+  "historical_update": "Earlier test-season results may update later historical features under T-21; coefficients remain fixed.",
+  "test_status": "First evaluation of these chosen versions; older project models were already evaluated on these years, so not a project-wide untouched holdout.",
+  "source_sha256": {
+    "r5": "34054f61c028aef9829567236f08704f341985c3878571dc0ec40d7b182e71ff",
+    "market": "519a492339f2222677cda07eb076510e756a401374562aaa53ad46d2ce3a5e6a",
+    "inventory": "6bbd220cdc1a7bc90427f31fb897fd1a4314c2aa4b352f80385b91401fb20613"
+  }
+}

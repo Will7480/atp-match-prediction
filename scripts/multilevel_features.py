@@ -7,6 +7,7 @@ ratings begin at the player's pre-date overall rating and are shrunk toward
 overall strength by n/(n+20). See docs/research/round5_multilevel.md.
 """
 from __future__ import annotations
+from scripts.evaluation_scope import last_feature_season
 
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
@@ -65,7 +66,7 @@ def historical_records(inventory, latest=None):
     pairings, remain distinct. Never infer duplicate matches from player pairs.
     """
     seasons = pd.to_numeric(inventory["season"], errors="coerce")
-    mask = inventory["source"].isin(SOURCES) & seasons.isin(range(2006, 2024))
+    mask = inventory["source"].isin(SOURCES) & seasons.isin(range(2006, last_feature_season() + 1))
     records, seen = [], set()
     for row in inventory.loc[mask].to_dict("records"):
         day = _date(row["tourney_date"])
@@ -225,7 +226,7 @@ def build_multilevel_features(targets, inventory):
     invariant. Target seasons outside 2009--2023 raise before history loading.
     """
     seasons = pd.to_numeric(targets["season"], errors="coerce")
-    if targets.empty or not seasons.isin(range(2009, 2024)).all():
+    if targets.empty or not seasons.isin(range(2009, last_feature_season() + 1)).all():
         raise ValueError("Multilevel targets must be nonempty 2009--2023; final holdout is locked")
     query = []
     for row in targets.to_dict("records"):

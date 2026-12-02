@@ -1,0 +1,61 @@
+{
+  "feature_version": "multilevel-elo-1.0",
+  "history_lag_days": 21,
+  "initial_rating": 1500.0,
+  "level_priors": {
+    "tour": 1500.0,
+    "challenger": 1300.0,
+    "qualifying": 1400.0
+  },
+  "k_factor": 32.0,
+  "surface_shrink_matches": 20.0,
+  "source_history_counts": {
+    "tour": 49089,
+    "challenger": 85263,
+    "qualifying": 26401
+  },
+  "odd_columns": [
+    "ml_tour_overall_diff",
+    "ml_tour_surface_diff",
+    "ml_tour_blend_diff",
+    "ml_common_overall_diff",
+    "ml_common_surface_diff",
+    "ml_common_blend_diff",
+    "ml_level_overall_diff",
+    "ml_level_surface_diff",
+    "ml_level_blend_diff",
+    "ml_common_overall_minus_tour_diff",
+    "ml_common_blend_minus_tour_diff",
+    "ml_common_trend90_diff",
+    "ml_common_trend364_diff",
+    "ml_level_overall_minus_tour_diff",
+    "ml_level_blend_minus_tour_diff",
+    "ml_level_trend90_diff",
+    "ml_level_trend364_diff",
+    "ml_tour_recent364_log_count_diff",
+    "ml_tour_recent364_share_diff",
+    "ml_challenger_recent364_log_count_diff",
+    "ml_challenger_recent364_share_diff",
+    "ml_qualifying_recent364_log_count_diff",
+    "ml_qualifying_recent364_share_diff",
+    "ml_career_log_count_diff",
+    "ml_lower_career_log_count_diff",
+    "ml_surface_weight_diff",
+    "ml_lower_recent364_share_diff"
+  ],
+  "even_columns": [
+    "ml_common_overall_mean",
+    "ml_level_overall_mean",
+    "ml_tour_recent364_log_count_sum",
+    "ml_challenger_recent364_log_count_sum",
+    "ml_qualifying_recent364_log_count_sum",
+    "ml_career_log_count_sum",
+    "ml_lower_career_log_count_sum",
+    "ml_career_min_count",
+    "ml_surface_weight_sum",
+    "ml_unseen_sum"
+  ],
+  "latest_history_cutoff": "2025-10-13",
+  "future_roster_used": false,
+  "final_test_evaluated": false
+}

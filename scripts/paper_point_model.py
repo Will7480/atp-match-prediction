@@ -15,6 +15,7 @@ the recursion is exact for the stated IID scoring model, not every actual event.
 """
 
 from __future__ import annotations
+from scripts.evaluation_scope import last_feature_season
 
 import numpy as np
 import pandas as pd
@@ -160,7 +161,7 @@ def build_paper_point_features(targets, features):
     """
     if len(targets) == 0 or not targets.index.equals(features.index):
         raise ValueError("Target and feature indices must match and be nonempty")
-    if not pd.to_numeric(targets.season).between(2009, 2023).all():
+    if not pd.to_numeric(targets.season).between(2009, last_feature_season()).all():
         raise ValueError("Development targets must be2009--2023; final holdout is locked")
     flag = features["format_best_of_five"].to_numpy(dtype=float)
     if not np.isin(flag, [0, 1]).all():

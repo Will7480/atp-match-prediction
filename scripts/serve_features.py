@@ -9,6 +9,7 @@ exchange; all other columns are even. Fixed 100-point priors are .65 on serve
 and .35 on return, declared before observing validation performance.
 """
 
+from scripts.evaluation_scope import last_feature_season
 import csv
 import json
 from bisect import bisect_left, bisect_right
@@ -38,9 +39,9 @@ def development_entries():
     entries = []
     for path in (HISTORY_MANIFEST, MANIFEST):
         entries.extend(json.loads(path.read_text(encoding="utf-8"))["files"])
-    entries = sorted((e for e in entries if 2006 <= int(e["season"]) <= 2023),
+    entries = sorted((e for e in entries if 2006 <= int(e["season"]) <= last_feature_season()),
                      key=lambda e: int(e["season"]))
-    if [int(e["season"]) for e in entries] != list(range(2006, 2024)):
+    if [int(e["season"]) for e in entries] != list(range(2006, last_feature_season() + 1)):
         raise ValueError("Expected one pinned annual file per season 2006..2023")
     return entries
 
@@ -103,10 +104,10 @@ def build_serve_features(targets, inventory, *, cache_dir=DEFAULT_CACHE, raw_row
     """
     if first_target_season not in range(2009, 2017):
         raise ValueError("first_target_season must be an integer from 2009 through 2016")
-    if not pd.to_numeric(targets["season"]).between(first_target_season, 2023).all():
+    if not pd.to_numeric(targets["season"]).between(first_target_season, last_feature_season()).all():
         raise ValueError(f"Final holdout is locked: targets must be from {first_target_season}..2023")
     eligible = inventory.loc[inventory["source"].eq("tour") &
-                             pd.to_numeric(inventory["season"]).between(2006, 2023)]
+                             pd.to_numeric(inventory["season"]).between(2006, last_feature_season())]
     expected = {}
     for row in eligible.to_dict("records"):
         key = str(row["match_id"])
@@ -117,7 +118,7 @@ def build_serve_features(targets, inventory, *, cache_dir=DEFAULT_CACHE, raw_row
     rows = _annual_rows(cache_dir, entries) if raw_rows is None else raw_rows
     matched = {}
     for season, raw in rows:
-        if not 2006 <= int(season) <= 2023:
+        if not 2006 <= int(season) <= last_feature_season():
             continue  # Do not inspect any test-season fields, even in fixtures.
         key = f"tour:{raw['tourney_id']}:{int(raw['match_num'])}"
         if key not in expected:

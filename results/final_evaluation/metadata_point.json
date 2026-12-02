@@ -1,0 +1,11 @@
+{
+  "feature_version": "standardized-point-markov-1.0",
+  "scoring_rules": "advantage games;7-point win-by-two tiebreak at6--6 in every set",
+  "historical_deciding_set_rules_reconstructed": false,
+  "first_server": "average A/B; carry next server across sets",
+  "assumptions": "IID points conditional on server; constant skills through match",
+  "point_estimator": "existing opponent-adjusted dynamic point skills, not paper estimator",
+  "primary_equations": "Spanias2015 thesis ch3 pp60--66 eq3.1--3.7",
+  "source_url": "https://www.doc.ic.ac.uk/~wjk/publications/spanias-2015.pdf",
+  "related_paper_doi": "10.1093/imaman/dps010"
+}

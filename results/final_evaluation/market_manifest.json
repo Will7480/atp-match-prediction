@@ -1,0 +1,29 @@
+{
+  "source": "Valuebetennis, Pinnacle opening quotes",
+  "source_url": "https://www.valuebetennis.com/en/donnees.htm",
+  "license": "CC BY 4.0",
+  "quote_timestamps_present": false,
+  "files": [
+    {
+      "season": 2023,
+      "url": "https://www.valuebetennis.com/datasets/valuebetennis-matchs-2023.csv",
+      "sha256": "fa45622d678b17176c8b950d09872538dd765a684b16e1910a3ede4e75664bfb",
+      "bytes": 13735679,
+      "rows": 89826
+    },
+    {
+      "season": 2024,
+      "url": "https://www.valuebetennis.com/datasets/valuebetennis-matchs-2024.csv",
+      "sha256": "09437d8208c937d9efb82af232edf6c6f8520be7ec2d6773dde71886b79c68ef",
+      "bytes": 12037856,
+      "rows": 79910
+    },
+    {
+      "season": 2025,
+      "url": "https://www.valuebetennis.com/datasets/valuebetennis-matchs-2025.csv",
+      "sha256": "46bd9c25673228aeb279f653b508a6e1c8f0b5291645614de6912a581f217d21",
+      "bytes": 12544664,
+      "rows": 80412
+    }
+  ]
+}

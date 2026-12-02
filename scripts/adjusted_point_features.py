@@ -9,6 +9,7 @@ skills. This is a new approximate model, not an implementation of a published
 state-of-the-art algorithm. No parameters are fitted on 2023 outcomes.
 """
 
+from scripts.evaluation_scope import last_feature_season
 from bisect import bisect_right
 from collections import defaultdict
 from dataclasses import dataclass
@@ -107,7 +108,7 @@ class BaselineHistory:
 
 def _joined_history(inventory, cache_dir, raw_rows):
     eligible = inventory.loc[inventory.source.eq("tour") &
-                             pd.to_numeric(inventory.season).between(2006, 2023)]
+                             pd.to_numeric(inventory.season).between(2006, last_feature_season())]
     expected = {}
     for record in eligible.to_dict("records"):
         key = str(record["match_id"])
@@ -119,7 +120,7 @@ def _joined_history(inventory, cache_dir, raw_rows):
     seen, records = set(), []
     missing = 0
     for season, raw in rows:
-        if not 2006 <= int(season) <= 2023:
+        if not 2006 <= int(season) <= last_feature_season():
             continue
         key = f"tour:{raw['tourney_id']}:{int(raw['match_num'])}"
         if key not in expected:
@@ -231,7 +232,7 @@ def build_adjusted_point_features(targets, inventory, *, cache_dir=DEFAULT_CACHE
     """Return 34 numeric columns with identical index; *_diff odd, others even."""
     if first_target_season not in range(2009, 2017):
         raise ValueError("first_target_season must be an integer from 2009 through 2016")
-    if not pd.to_numeric(targets.season).between(first_target_season, 2023).all():
+    if not pd.to_numeric(targets.season).between(first_target_season, last_feature_season()).all():
         raise ValueError(f"Final holdout is locked: targets must be from {first_target_season}..2023")
     records, metadata = _joined_history(inventory, cache_dir, raw_rows)
     states = [AdjustedPointState(records, half_life) for half_life in HALF_LIVES]

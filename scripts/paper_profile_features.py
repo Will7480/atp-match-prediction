@@ -9,6 +9,7 @@ Audited mixed-date events in model_event_metadata have verified weekly ranks,
 but no verified ranking-point or age corrections. Their raw points and ages
 are withheld for both players rather than combined with the corrected ranks.
 """
+from scripts.evaluation_scope import last_feature_season
 from math import isfinite, log1p
 
 import pandas as pd
@@ -71,7 +72,7 @@ def profile_row(target, raw):
 
 
 def build_paper_profile_features(targets, inventory=None, *, cache_dir=DEFAULT_CACHE, raw_rows=None):
-    if targets.empty or not pd.to_numeric(targets.season).between(2009,2023).all():
+    if targets.empty or not pd.to_numeric(targets.season).between(2009, last_feature_season()).all():
         raise ValueError('Paper development targets must be2009..2023; final holdout locked')
     if targets.match_id.duplicated().any():
         raise ValueError('Profile targets must have unique match IDs')
@@ -80,7 +81,7 @@ def build_paper_profile_features(targets, inventory=None, *, cache_dir=DEFAULT_C
     iterator = _annual_rows(cache_dir,entries) if raw_rows is None else raw_rows
     found, suppressed_events, suppressed_appearances = {}, set(), 0
     for season,raw in iterator:
-        if not 2009 <= int(season) <= 2023:
+        if not 2009 <= int(season) <= last_feature_season():
             continue
         key = f"{raw['tourney_id']}:{int(raw['match_num'])}"
         if key not in expected:

@@ -1,0 +1,29 @@
+{
+  "paper_doi": "10.1177/22150218251338954",
+  "paper_preprint_url": "https://arxiv.org/abs/2502.01613v2",
+  "version": 3,
+  "age_reference": 30,
+  "age_interval": [
+    28,
+    32
+  ],
+  "source_files": [],
+  "information_time": "Current known pre-match attributes; historical outcome lag remains21days",
+  "points_snapshot_policy": "Ranking points are set missing for all EVENT_METADATA audited events: verified pre-event rank corrections do not supply verified ranking points; raw points can mix weekly snapshots within the same event. Missing points use fixed zero plus explicit missing indicators.",
+  "points_snapshot_audit_source": "scripts/model_event_metadata.py:EVENT_METADATA",
+  "points_snapshot_masked_events": [
+    "2024-341",
+    "2024-4787",
+    "2024-6242"
+  ],
+  "points_snapshot_masked_appearances": 194,
+  "age_snapshot_policy": "Ages are set missing for all EVENT_METADATA audited events: verified pre-event rank corrections do not supply verified ages or birth dates; raw ages vary with the mixed source event dates. Missing ages use fixed reference 30 plus explicit missing indicators.",
+  "age_snapshot_masked_events": [
+    "2024-341",
+    "2024-4787",
+    "2024-6242"
+  ],
+  "age_snapshot_masked_appearances": 194,
+  "missing_age_appearances": 194,
+  "missing_points_appearances": 194
+}

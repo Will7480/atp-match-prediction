@@ -12,6 +12,7 @@ round enters the numeric matrix. Hyperparameter/feature selection is the
 caller's responsibility and must use training-period forward validation.
 """
 
+from scripts.evaluation_scope import last_feature_season
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from dataclasses import dataclass, field
@@ -98,7 +99,7 @@ class HistoricalState:
         # Filter seasons and sources BEFORE touching outcomes, IDs or dates.
         # Held-out outcomes may be missing or deliberately invalid sentinels.
         eligible = inventory.loc[
-            inventory["source"].eq("tour") & pd.to_numeric(inventory["season"]).between(2006, 2023)
+            inventory["source"].eq("tour") & pd.to_numeric(inventory["season"]).between(2006, last_feature_season())
         ]
         records = []
         seen = set()
@@ -231,7 +232,7 @@ def build_advanced_features(targets, inventory, *, first_target_season=2016):
     seasons = pd.to_numeric(targets["season"])
     if first_target_season not in range(2009, 2017):
         raise ValueError("first_target_season must be an integer from 2009 through 2016")
-    if not seasons.between(first_target_season, 2023).all():
+    if not seasons.between(first_target_season, last_feature_season()).all():
         raise ValueError(f"Development features accept only {first_target_season}–2023 targets; final holdout is locked")
     state = HistoricalState(inventory)
     frame = pd.DataFrame([state.features(row) for row in targets.to_dict("records")], index=targets.index)
